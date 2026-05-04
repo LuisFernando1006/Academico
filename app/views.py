@@ -1,11 +1,17 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import *
 from django.views import View
+from django.contrib import messages
+from .forms import PessoaForm
 
 
 class IndexView(View):
     def get(self, request, *args, **kwargs):
-        return render(request, 'index.html')
+        pessoas = Pessoa.objects.all()
+
+        return render(request, 'index.html', {
+            'pessoas': pessoas
+        })
 
 
 class AreaSaberView(View):
@@ -237,6 +243,7 @@ class DeletePessoa(View):
         obj.delete()
         messages.success(request, 'Pessoa excluída com sucesso!')
         return redirect('pessoa')
+    
 
 
 class DeleteTurma(View):
@@ -255,3 +262,28 @@ class DeleteTurno(View):
         obj.delete()
         messages.success(request, 'Turno excluído com sucesso!')
         return redirect('turno')
+
+class UpdatePessoa(View):
+
+    def get(self, request, id, *args, **kwargs):
+        pessoa = get_object_or_404(Pessoa, id=id)
+        form = PessoaForm(instance=pessoa)
+
+        return render(request, 'PessoaUpdate.html', {
+            'form': form
+        })
+
+    def post(self, request, id, *args, **kwargs):
+        pessoa = get_object_or_404(Pessoa, id=id)
+        form = PessoaForm(request.POST, instance=pessoa)
+
+        if form.is_valid():
+            form.save()
+            return redirect('pessoa')
+
+        return render(request, 'PessoaUpdate.html', {
+            'form': form
+        })
+
+
+

@@ -1,130 +1,44 @@
 from django.contrib import admin
 from django.urls import path
-from app.views import *
+from app import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    path('', IndexView.as_view(), name='index'),
+    path('', views.IndexView.as_view(), name='index'),
 
-    path('areasaber/', AreaSaberView.as_view(), name='areasaber'),
+    path('areasaber/', views.AreaSaberView.as_view(), name='areasaber'),
+    path('avaliacao/', views.AvaliacaoView.as_view(), name='avaliacao'),
+    path('avaliacaotipo/', views.AvaliacaoTipoView.as_view(), name='avaliacaotipo'),
+    path('cidade/', views.CidadeView.as_view(), name='cidade'),
+    path('curso/', views.CursoView.as_view(), name='curso'),
+    path('cursodisciplina/', views.CursoDisciplinaView.as_view(), name='cursodisciplina'),
+    path('disciplina/', views.DisciplinaView.as_view(), name='disciplina'),
+    path('frequencia/', views.FrequenciaView.as_view(), name='frequencia'),
+    path('instituicaoensino/', views.InstituicaoEnsinoView.as_view(), name='instituicaoensino'),
+    path('matricula/', views.MatriculaView.as_view(), name='matricula'),
+    path('ocorrencia/', views.OcorrenciaView.as_view(), name='ocorrencia'),
+    path('ocupacao/', views.OcupacaoView.as_view(), name='ocupacao'),
+    path('pessoa/', views.PessoaView.as_view(), name='pessoa'),
+    path('turma/', views.TurmaView.as_view(), name='turma'),
+    path('turnos/', views.TurnosView.as_view(), name='turnos'),
 
-    path('avaliacao/', AvaliacaoView.as_view(), name='avaliacao'),
+    # DELETE
+    path('avaliacao/delete/<int:id>/', views.DeleteAvaliacao.as_view(), name='delete_avaliacao'),
+    path('avaliacao_tipo/delete/<int:id>/', views.DeleteAvaliacaoTipo.as_view(), name='delete_avaliacao_tipo'),
+    path('cidade/delete/<int:id>/', views.DeleteCidade.as_view(), name='delete_cidade'),
+    path('curso/delete/<int:id>/', views.DeleteCurso.as_view(), name='delete_curso'),
+    path('cursodisciplina/delete/<int:id>/', views.DeleteCursoDisciplina.as_view(), name='delete_cursodisciplina'),
+    path('frequencia/delete/<int:id>/', views.DeleteFrequencia.as_view(), name='delete_frequencia'),
+    path('instituicaoensino/delete/<int:id>/', views.DeleteInstituicaoEnsino.as_view(), name='delete_instituicaoensino'),
+    path('matricula/delete/<int:id>/', views.DeleteMatricula.as_view(), name='delete_matricula'),
+    path('ocorrencia/delete/<int:id>/', views.DeleteOcorrencia.as_view(), name='delete_ocorrencia'),
+    path('ocupacao/delete/<int:id>/', views.DeleteOcupacao.as_view(), name='delete_ocupacao'),
+    path('pessoa/delete/<int:id>/', views.DeletePessoa.as_view(), name='delete_pessoa'),
+    path('turma/delete/<int:id>/', views.DeleteTurma.as_view(), name='delete_turma'),
+    path('turnos/delete/<int:id>/', views.DeleteTurno.as_view(), name='delete_turno'),
 
-    path('avaliacaotipo/', AvaliacaoTipoView.as_view(), name='avaliacaotipo'),
-
-    path('cidade/', CidadeView.as_view(), name='cidade'),
-
-    path('curso/', CursoView.as_view(), name='curso'),
-
-    path('cursodisciplina/', CursoDisciplinaView.as_view(), name='cursodisciplina'),
-
-    path('disciplina/', DisciplinaView.as_view(), name='disciplina'),
-
-    path('frequencia/', FrequenciaView.as_view(), name='frequencia'),
-
-    path('instituicaoensino/', InstituicaoEnsinoView.as_view(), name='instituicaoensino'),
-
-    path('matricula/', MatriculaView.as_view(), name='matricula'),
-
-    path('ocorrencia/', OcorrenciaView.as_view(), name='ocorrencia'),
-
-    path('ocupacao/', OcupacaoView.as_view(), name='ocupacao'),
-
-    path('pessoa/', PessoaView.as_view(), name='pessoa'),
-
-    path('turma/', TurmaView.as_view(), name='turma'),
-
-    path('turnos/', TurnosView.as_view(), name='turnos'),
-
-       # DELETE AVALIACAO
-    path(
-        'avaliacao/delete/<int:id>/',
-        DeleteAvaliacao.as_view(),
-        name='delete_avaliacao'
-    ),
-
-    # DELETE AVALIACAO TIPO
-    path(
-        'avaliacao_tipo/delete/<int:id>/',
-        DeleteAvaliacaoTipo.as_view(),
-        name='delete_avaliacao_tipo'
-    ),
-
-    # DELETE CIDADE
-    path(
-        'cidade/delete/<int:id>/',
-        DeleteCidade.as_view(),
-        name='delete_cidade'
-    ),
-
-    # DELETE CURSO
-    path(
-        'curso/delete/<int:id>/',
-        DeleteCurso.as_view(),
-        name='delete_curso'
-    ),
-
-    # DELETE CURSO DISCIPLINA
-    path(
-        'cursodisciplina/delete/<int:id>/',
-        DeleteCursoDisciplina.as_view(),
-        name='delete_cursodisciplina'
-    ),
-
-    # DELETE FREQUENCIA
-    path(
-        'frequencia/delete/<int:id>/',
-        DeleteFrequencia.as_view(),
-        name='delete_frequencia'
-    ),
-
-    # DELETE INSTITUICAO ENSINO
-    path(
-        'instituicaoensino/delete/<int:id>/',
-        DeleteInstituicaoEnsino.as_view(),
-        name='delete_instituicaoensino'
-    ),
-
-    # DELETE MATRICULA
-    path(
-        'matricula/delete/<int:id>/',
-        DeleteMatricula.as_view(),
-        name='delete_matricula'
-    ),
-
-    # DELETE OCORRENCIA
-    path(
-        'ocorrencia/delete/<int:id>/',
-        DeleteOcorrencia.as_view(),
-        name='delete_ocorrencia'
-    ),
-
-    # DELETE OCUPACAO
-    path(
-        'ocupacao/delete/<int:id>/',
-        DeleteOcupacao.as_view(),
-        name='delete_ocupacao'
-    ),
-
-    # DELETE PESSOA
-    path(
-        'pessoa/delete/<int:id>/',
-        DeletePessoa.as_view(),
-        name='delete_pessoa'
-    ),
-
-    # DELETE TURMA
-    path(
-        'turma/delete/<int:id>/',
-        DeleteTurma.as_view(),
-        name='delete_turma'
-    ),
-
-    # DELETE TURNO
-    path(
-        'turno/delete/<int:id>/',
-        DeleteTurno.as_view(),
-        name='delete_turno'
-    ),
+    # UPDATE
+    path('pessoa/update/<int:id>/', views.UpdatePessoa.as_view(), name='update_pessoa'),
+    path('editar/<int:id>/', views.UpdatePessoa.as_view(), name='editar_pessoa')
 ]
